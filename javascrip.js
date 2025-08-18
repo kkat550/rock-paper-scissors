@@ -27,6 +27,7 @@ function getComputerChoice() {
 // console.log(getComputerChoice());
 
 //Create a function that asks user input for their choice
+//Declare the function
 function getHumanChoice() {
     //Ask for user input using prompt() and covert the input to lowercase
     let choice = prompt("Make your choice now! (Write rock, paper or scissors)").toLocaleLowerCase();
@@ -35,6 +36,66 @@ function getHumanChoice() {
 }
 // console.log(getHumanChoice());
 
-let humanScore = 0;
-let computerScore = 0;
 
+
+// playRound(getComputerChoice(), getHumanChoice());
+
+//Play 5 rounds and record scores during the rounds
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
+
+    //Create a function that takes the choices and plays one round of the game
+    //Declare the function with two arguments
+    function playRound(computerChoice, humanChoice) {
+        //Create a variable for registering the result as a string "win", "lose" or "draw"
+        let gameResult;
+        if (computerChoice === humanChoice) {
+            gameResult = "draw";
+        } else if (computerChoice === "rock") {
+            if (humanChoice === "paper") {
+                gameResult = "win";
+            } else {
+                gameResult = "lose";
+            }
+        } else if (computerChoice === "paper") {
+            if (humanChoice === "scissors") {
+                gameResult = "win";
+            } else {
+                gameResult = "lose";
+            }
+        } else if (computerChoice === "scissors") {
+            if (humanChoice === "rock") {
+                gameResult = "win";        
+            } else {
+                gameResult = "lose";
+            }
+        }
+        if (gameResult === "win") {
+            humanScore++;
+            console.log(`You win, ${humanChoice} beats ${computerChoice}`);
+        } else if (gameResult === "lose") {
+            computerScore++;
+            console.log(`You lose, ${computerChoice} beats ${humanChoice}`);
+        }
+        if (gameResult === "draw") {
+            console.log(`Draw`);
+        }
+        return gameResult;
+    }
+    
+    playRound(getComputerChoice(), getHumanChoice());
+    playRound(getComputerChoice(), getHumanChoice());
+    playRound(getComputerChoice(), getHumanChoice());
+    playRound(getComputerChoice(), getHumanChoice());
+    playRound(getComputerChoice(), getHumanChoice());
+
+    if (humanScore > computerScore) {
+        console.log("You are the winner");
+    } else if (humanScore < computerScore) {
+        console.log("You lost the game");
+    } else {
+        console.log("This game ended in a draw")
+    }
+}
+playGame()
